@@ -43,8 +43,9 @@ CodeAlpha_SecureCodingReview/
 │   ├── database.py              # Parameterized queries (prepared statements), Bcrypt
 │   ├── uploads/                 # Controlled uploads directory
 │   └── templates/               # Contextually escaped templates & CSRF protection
-├── audit/                       # Automated SAST review pipeline
+├── audit/                       # Automated SAST review & exploit simulation pipeline
 │   ├── run_audit.py             # Bandit runner script & comparative matrix generator
+│   ├── exploit_demo.py          # Standalone external exploit verification tool
 │   └── reports/                 # Generated audit artifacts
 │       ├── vulnerable_report.json
 │       ├── secure_report.json
@@ -102,30 +103,41 @@ This automatically updates:
 - `audit/reports/secure_report.json`
 - `audit/reports/audit_summary.md`
 
-### 2. Run Automated Security Test Suite
-Run the full automated test suite to prove that attacks work on the vulnerable version and are neutralized on the secure version:
+### 2. Run Automated External Exploit Demonstrations
+Run the external attack simulator that tests all 4 major exploit vectors (SQLi, Command Injection, Path Traversal, XSS) against the vulnerable baseline versus the remediated target:
+```bash
+python audit/exploit_demo.py
+```
+This tool demonstrates:
+- **SQLi:** Extracting administrative session tokens via `' OR '1'='1` / `admin' --`.
+- **Command Injection:** Executing arbitrary host system commands via the ICU telemetry ping interface.
+- **Path Traversal:** Stealing confidential hospital credentials and backup keys (`secret_hospital_backup.txt`).
+- **XSS:** Executing unescaped script payloads versus safe contextual HTML entity encoding.
+
+### 3. Run Automated Security Test Suite
+Run the full automated test suite verifying both exploitability and patch effectiveness:
 ```bash
 pytest tests/test_security.py -v
 ```
-All **9 test cases** should pass.
+All **9 test cases** pass with a 100% success rate.
 
-### 3. Run Applications Interactively
+### 4. Run Healthcare Applications Interactively
 
 #### Run Vulnerable Application (Port 5000):
 ```bash
 python vulnerable_app/app.py
 ```
 Open your browser at `http://localhost:5000`:
-- **SQL Injection:** Log in using username `admin' --` with any password.
-- **Command Injection:** Visit Network Tools (`/tools`) and ping `127.0.0.1; whoami`.
-- **Path Traversal:** Click "Exploit: Read Backup File" or visit `/download?file=../secret_hospital_backup.txt`.
+- **Patient Directory (`/search`):** Query clinical records or inject SQL payloads.
+- **Medical Records (`/records`):** View official clinical reference guides and test path traversal via URL parameter (`/download?file=../secret_hospital_backup.txt`).
+- **Telemetry Gateway (`/telemetry`):** Test diagnostic ping connectivity.
 
 #### Run Remediated Application (Port 5001):
 ```bash
 python secure_app/app.py
 ```
 Open your browser at `http://localhost:5001`:
-- Test the same payloads; observe that inputs are validated, sanitized, and safely rejected.
+- Test the same endpoints; observe that inputs are strictly validated, parameterized, and all attack attempts are blocked.
 
 ---
 

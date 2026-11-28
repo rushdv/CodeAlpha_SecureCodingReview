@@ -1,0 +1,7 @@
+CLINICAL LABORATORY REFERENCE STANDARDS
+=======================================
+Hematology & Biochemistry standard reference ranges:
+- White Blood Cell (WBC): 4,500 - 11,000 /mcL
+- Hemoglobin: Male 13.8 - 17.2 g/dL, Female 12.1 - 15.1 g/dL
+- Fasting Blood Glucose: 70 - 99 mg/dL
+- Serum Creatinine: 0.7 - 1.3 mg/dL
