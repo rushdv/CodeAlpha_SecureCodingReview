@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm border-success">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Secure User Profile</h5>
+            </div>
+            <div class="card-body">
+                {% if message %}
+                    <div class="alert alert-success">{{ message }}</div>
+                {% endif %}
+                <div class="mb-3">
+                    <label class="fw-bold">Username:</label>
+                    <span>{{ user.username }}</span>
+                </div>
+                <div class="mb-3">
+                    <label class="fw-bold">Role:</label>
+                    <span class="badge bg-success">{{ user.role }}</span>
+                </div>
+                <div class="mb-3">
+                    <label class="fw-bold">Current Public Biography (Safely Escaped):</label>
+                    <!-- Remediation: Context-aware auto escaping prevents Stored XSS -->
+                    <div class="p-3 bg-light border rounded">
+                        {{ user.bio }}
+                    </div>
+                </div>
+                <hr>
+                <form method="POST" action="/profile">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Update Biography / Medical Notes:</label>
+                        <textarea name="bio" class="form-control" rows="4" maxlength="1000" placeholder="Enter updated biography...">{{ user.bio }}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">Save Profile Securely</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

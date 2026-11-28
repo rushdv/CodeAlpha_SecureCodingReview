@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">User Profile</h5>
+            </div>
+            <div class="card-body">
+                {% if message %}
+                    <div class="alert alert-success">{{ message }}</div>
+                {% endif %}
+                <div class="mb-3">
+                    <label class="fw-bold">Username:</label>
+                    <span>{{ user.username }}</span>
+                </div>
+                <div class="mb-3">
+                    <label class="fw-bold">Role:</label>
+                    <span class="badge bg-info text-dark">{{ user.role }}</span>
+                </div>
+                <div class="mb-3">
+                    <label class="fw-bold">Current Public Biography (Rendered):</label>
+                    <!-- CWE-79: Stored XSS via '| safe' filter -->
+                    <div class="p-3 bg-light border rounded">
+                        {{ user.bio | safe }}
+                    </div>
+                </div>
+                <hr>
+                <form method="POST" action="/profile">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Update Biography / Medical Notes:</label>
+                        <textarea name="bio" class="form-control" rows="4" placeholder="Enter bio or HTML note (e.g. <script>alert(1)</script>)">{{ user.bio }}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

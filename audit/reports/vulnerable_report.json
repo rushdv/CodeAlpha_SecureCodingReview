@@ -1,0 +1,320 @@
+{
+  "errors": [],
+  "generated_at": "2026-11-28T21:06:51Z",
+  "metrics": {
+    "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/vulnerable_app/app.py": {
+      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 2,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 2,
+      "SEVERITY.LOW": 1,
+      "SEVERITY.MEDIUM": 1,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 92,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/vulnerable_app/config.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 1,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 1,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 15,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/vulnerable_app/database.py": {
+      "CONFIDENCE.HIGH": 1,
+      "CONFIDENCE.LOW": 4,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 1,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 7,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 89,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "_totals": {
+      "CONFIDENCE.HIGH": 3,
+      "CONFIDENCE.LOW": 4,
+      "CONFIDENCE.MEDIUM": 6,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 3,
+      "SEVERITY.LOW": 2,
+      "SEVERITY.MEDIUM": 8,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 196,
+      "nosec": 0,
+      "skipped_tests": 0
+    }
+  },
+  "results": [
+    {
+      "code": "12 import os\n13 import subprocess\n14 from flask import Flask, request, render_template, redirect, url_for, session, send_file, Response\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/vulnerable_app/app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 13,
+      "line_range": [
+        13
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "93             command = f\"ping -c 1 {target_host}\"\n94             pipe = os.popen(command)\n95             output = pipe.read()\n",
+      "col_offset": 19,
+      "end_col_offset": 36,
+      "filename": "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/vulnerable_app/app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "HIGH",
+      "issue_text": "Starting a process with a shell, possible injection detected, security issue.",
+      "line_number": 94,
+      "line_range": [
+        94
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b605_start_process_with_a_shell.html",
+      "test_id": "B605",
+      "test_name": "start_process_with_a_shell"
+    },
+    {
+      "code": "120     # CWE-489: Flask app running with debug=True and bound to all interfaces\n121     app.run(host=\"0.0.0.0\", port=5000, debug=True)\n",
+      "col_offset": 4,
+      "end_col_offset": 50,
+      "filename": "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/vulnerable_app/app.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 94,
+        "link": "https://cwe.mitre.org/data/definitions/94.html"
+      },
+      "issue_severity": "HIGH",
+      "issue_text": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+      "line_number": 121,
+      "line_range": [
+        121
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html",
+      "test_id": "B201",
+      "test_name": "flask_debug_true"
+    },
+    {
+      "code": "120     # CWE-489: Flask app running with debug=True and bound to all interfaces\n121     app.run(host=\"0.0.0.0\", port=5000, debug=True)\n",
+      "col_offset": 17,
+      "end_col_offset": 26,
+      "filename": "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/vulnerable_app/app.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 605,
+        "link": "https://cwe.mitre.org/data/definitions/605.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible binding to all interfaces.",
+      "line_number": 121,
+      "line_range": [
+        121
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b104_hardcoded_bind_all_interfaces.html",
+      "test_id": "B104",
+      "test_name": "hardcoded_bind_all_interfaces"
+    },
+    {
+      "code": "9 # CWE-798: Use of Hard-coded Credentials / Sensitive Data\n10 SECRET_KEY = \"hardcoded_super_secret_jwt_and_session_token_key_12345\"\n11 \n",
+      "col_offset": 13,
+      "end_col_offset": 69,
+      "filename": "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/vulnerable_app/config.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'hardcoded_super_secret_jwt_and_session_token_key_12345'",
+      "line_number": 10,
+      "line_range": [
+        10
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "19     \"\"\"\n20     return hashlib.md5(password.encode(\"utf-8\")).hexdigest()\n21 \n",
+      "col_offset": 11,
+      "end_col_offset": 48,
+      "filename": "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/vulnerable_app/database.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 327,
+        "link": "https://cwe.mitre.org/data/definitions/327.html"
+      },
+      "issue_severity": "HIGH",
+      "issue_text": "Use of weak MD5 hash for security. Consider usedforsecurity=False",
+      "line_number": 20,
+      "line_range": [
+        20
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html",
+      "test_id": "B324",
+      "test_name": "hashlib"
+    },
+    {
+      "code": "54         # Insert initial data\n55         cursor.execute(f\"INSERT INTO users (username, password, role, bio, email) VALUES ('admin', '{admin_pass}', 'administrator', 'Chief System Administrator', 'admin@clinic.local')\")\n56         cursor.execute(f\"INSERT INTO users (username, password, role, bio, email) VALUES ('dr_smith', '{doctor_pass}', 'doctor', 'Senior Cardiologist', 'smith@clinic.local')\")\n",
+      "col_offset": 25,
+      "end_col_offset": 100,
+      "filename": "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/vulnerable_app/database.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 55,
+      "line_range": [
+        55
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    },
+    {
+      "code": "55         cursor.execute(f\"INSERT INTO users (username, password, role, bio, email) VALUES ('admin', '{admin_pass}', 'administrator', 'Chief System Administrator', 'admin@clinic.local')\")\n56         cursor.execute(f\"INSERT INTO users (username, password, role, bio, email) VALUES ('dr_smith', '{doctor_pass}', 'doctor', 'Senior Cardiologist', 'smith@clinic.local')\")\n57         cursor.execute(f\"INSERT INTO users (username, password, role, bio, email) VALUES ('alice', '{alice_pass}', 'patient', 'Registered Patient', 'alice@gmail.com')\")\n",
+      "col_offset": 25,
+      "end_col_offset": 103,
+      "filename": "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/vulnerable_app/database.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 56,
+      "line_range": [
+        56
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    },
+    {
+      "code": "56         cursor.execute(f\"INSERT INTO users (username, password, role, bio, email) VALUES ('dr_smith', '{doctor_pass}', 'doctor', 'Senior Cardiologist', 'smith@clinic.local')\")\n57         cursor.execute(f\"INSERT INTO users (username, password, role, bio, email) VALUES ('alice', '{alice_pass}', 'patient', 'Registered Patient', 'alice@gmail.com')\")\n58         \n",
+      "col_offset": 25,
+      "end_col_offset": 100,
+      "filename": "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/vulnerable_app/database.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 57,
+      "line_range": [
+        57
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    },
+    {
+      "code": "71     # Direct raw string formatting leads to authentication bypass: e.g. admin' --\n72     query = f\"SELECT * FROM users WHERE username = '{username}' AND password = '{password_hash}';\"\n73     cursor.execute(query)\n",
+      "col_offset": 14,
+      "end_col_offset": 52,
+      "filename": "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/vulnerable_app/database.py",
+      "issue_confidence": "LOW",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 72,
+      "line_range": [
+        72
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    },
+    {
+      "code": "83     cursor = conn.cursor()\n84     query = f\"SELECT * FROM patients WHERE name LIKE '%{search_term}%' OR diagnosis LIKE '%{search_term}%';\"\n85     cursor.execute(query)\n",
+      "col_offset": 14,
+      "end_col_offset": 55,
+      "filename": "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/vulnerable_app/database.py",
+      "issue_confidence": "LOW",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 84,
+      "line_range": [
+        84
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    },
+    {
+      "code": "93     # CWE-89 in update statement\n94     query = f\"UPDATE users SET bio = '{bio}' WHERE username = '{username}';\"\n95     cursor.executescript(query)\n",
+      "col_offset": 14,
+      "end_col_offset": 38,
+      "filename": "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/vulnerable_app/database.py",
+      "issue_confidence": "LOW",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 94,
+      "line_range": [
+        94
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    },
+    {
+      "code": "101     cursor = conn.cursor()\n102     query = f\"SELECT * FROM users WHERE username = '{username}';\"\n103     cursor.execute(query)\n",
+      "col_offset": 14,
+      "end_col_offset": 52,
+      "filename": "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/vulnerable_app/database.py",
+      "issue_confidence": "LOW",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 102,
+      "line_range": [
+        102
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    }
+  ]
+}

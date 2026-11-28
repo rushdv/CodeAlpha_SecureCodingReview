@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow-sm mb-4 border-success">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Hardened Diagnostic Tools: Network Ping Utility</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Perform safe ICMP ping tests with strict input validation and isolated subprocess execution.</p>
+                {% if error %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+                <form method="POST" action="/tools">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Target IP or Hostname:</label>
+                        <input type="text" name="host" class="form-control" placeholder="e.g., 127.0.0.1 or 8.8.8.8" value="{{ host }}" required>
+                        <div class="form-text">Input is validated against RFC IP and Hostname specifications. Special shell characters are rejected.</div>
+                    </div>
+                    <button type="submit" class="btn btn-success">Execute Safe Ping Test</button>
+                </form>
+
+                {% if output is not none %}
+                    <h6 class="mt-4 fw-bold">Execution Output:</h6>
+                    <pre class="p-3 bg-dark text-success rounded" style="max-height: 300px; overflow-y: auto;">{{ output }}</pre>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4 border-primary">
+            <div class="card-header bg-primary text-white fw-bold">
+                Secured Document Viewer Utility
+            </div>
+            <div class="card-body">
+                <p class="small text-muted">Test Path Traversal Defense Mechanism:</p>
+                <ul class="list-unstyled">
+                    <li><a href="/download?file=policy.txt" class="btn btn-sm btn-outline-success w-100 mb-2">Download Public Policy</a></li>
+                    <li><a href="/download?file=../secret_hospital_backup.txt" class="btn btn-sm btn-outline-danger w-100">Test Path Traversal (Blocked)</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
