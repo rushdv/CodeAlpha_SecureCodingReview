@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="p-5 mb-4 bg-white rounded-3 shadow-sm border">
+            <h1 class="display-6 fw-bold">CareFirst Clinic Healthcare Management System</h1>
+            <p class="lead">Internal portal for doctors, administrators, and patients.</p>
+            <hr class="my-4">
+            {% if session.get('username') %}
+                <div class="alert alert-success">
+                    Welcome back, <strong>{{ session.get('username') }}</strong>! Your access role: <span class="badge bg-secondary">{{ session.get('role') }}</span>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="/search" class="btn btn-outline-primary">Search Patient Records</a>
+                    <a href="/profile" class="btn btn-outline-secondary">Edit Profile & Bio</a>
+                    <a href="/tools" class="btn btn-outline-danger">Diagnostic Network Tools</a>
+                </div>
+            {% else %}
+                <p>Please authenticate using your medical credentials to access sensitive medical records and diagnostics.</p>
+                <a href="/login" class="btn btn-primary btn-lg">Portal Sign In</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
