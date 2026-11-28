@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-9">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">ICU Telemetry & Bedside Gateway Diagnostic Tool</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">
+                    Verify network latency and reachability with connected inpatient physiological telemetry monitors and bedside gateway devices.
+                </p>
+                <form method="POST" action="/telemetry">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Telemetry Device Hostname or IP Address:</label>
+                        <input type="text" name="host" class="form-control" placeholder="e.g. 192.168.1.100 or icu-gateway.clinic.local" value="{{ host }}" required>
+                        <div class="form-text">Sends ICMP connectivity probe to determine real-time device health.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Check Device Connectivity</button>
+                </form>
+
+                {% if output is not none %}
+                    <h6 class="mt-4 fw-bold">Diagnostic Output:</h6>
+                    <pre class="p-3 bg-dark text-light rounded" style="max-height: 250px; overflow-y: auto;">{{ output }}</pre>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,6 +1,6 @@
 # CodeAlpha Secure Coding Review - SAST Comparative Summary Report
 
-**Audit Date:** 2026-11-29 03:12:16  
+**Audit Date:** 2026-11-29 03:57:05  
 **Audited Target:** CareFirst Clinic Management System (Python / Flask)  
 **Static Analysis Engine:** Bandit (Python AST Static Security Analyzer)  
 
@@ -27,17 +27,17 @@ The automated SAST scan detected **13 total issues** in the baseline application
 - **Description:** Consider possible security implications associated with the subprocess module.
 
 ### 2. [HIGH] start_process_with_a_shell (CWE-78)
-- **File:** `vulnerable_app/app.py` (Line 98)
+- **File:** `vulnerable_app/app.py` (Line 110)
 - **Confidence:** HIGH
 - **Description:** Starting a process with a shell, possible injection detected, security issue.
 
 ### 3. [HIGH] flask_debug_true (CWE-94)
-- **File:** `vulnerable_app/app.py` (Line 125)
+- **File:** `vulnerable_app/app.py` (Line 137)
 - **Confidence:** MEDIUM
 - **Description:** A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.
 
 ### 4. [MEDIUM] hardcoded_bind_all_interfaces (CWE-605)
-- **File:** `vulnerable_app/app.py` (Line 125)
+- **File:** `vulnerable_app/app.py` (Line 137)
 - **Confidence:** MEDIUM
 - **Description:** Possible binding to all interfaces.
 
