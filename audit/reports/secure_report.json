@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "generated_at": "2026-11-28T21:12:16Z",
+  "generated_at": "2026-11-28T21:57:05Z",
   "metrics": {
     "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/secure_app/__init__.py": {
       "CONFIDENCE.HIGH": 0,
@@ -24,7 +24,7 @@
       "SEVERITY.LOW": 3,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 162,
+      "loc": 171,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -63,7 +63,7 @@
       "SEVERITY.LOW": 3,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 315,
+      "loc": 324,
       "nosec": 0,
       "skipped_tests": 0
     }
@@ -90,7 +90,7 @@
       "test_name": "blacklist"
     },
     {
-      "code": "161                 # Remediation: CWE-78 Execute command safely without shell=True as discrete arguments\n162                 result = subprocess.run(\n163                     [\"ping\", \"-c\", \"1\", target_host],\n164                     shell=False,\n165                     check=False,\n166                     capture_output=True,\n167                     text=True,\n168                     timeout=5\n169                 )\n170                 output = result.stdout or result.stderr\n",
+      "code": "171                 # Remediation: CWE-78 Execute command safely without shell=True as discrete arguments\n172                 result = subprocess.run(\n173                     [\"ping\", \"-c\", \"1\", target_host],\n174                     shell=False,\n175                     check=False,\n176                     capture_output=True,\n177                     text=True,\n178                     timeout=5\n179                 )\n180                 output = result.stdout or result.stderr\n",
       "col_offset": 25,
       "end_col_offset": 17,
       "filename": "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/secure_app/app.py",
@@ -101,23 +101,23 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Starting a process with a partial executable path",
-      "line_number": 162,
+      "line_number": 172,
       "line_range": [
-        162,
-        163,
-        164,
-        165,
-        166,
-        167,
-        168,
-        169
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
       "test_id": "B607",
       "test_name": "start_process_with_partial_path"
     },
     {
-      "code": "163                     [\"ping\", \"-c\", \"1\", target_host],\n164                     shell=False,\n165                     check=False,\n166                     capture_output=True,\n167                     text=True,\n168                     timeout=5\n169                 )\n170                 output = result.stdout or result.stderr\n171             except subprocess.TimeoutExpired:\n172                 error = \"Execution timed out (5s limit).\"\n",
+      "code": "173                     [\"ping\", \"-c\", \"1\", target_host],\n174                     shell=False,\n175                     check=False,\n176                     capture_output=True,\n177                     text=True,\n178                     timeout=5\n179                 )\n180                 output = result.stdout or result.stderr\n181             except subprocess.TimeoutExpired:\n182                 error = \"Execution timed out (5s limit).\"\n",
       "col_offset": 25,
       "end_col_offset": 17,
       "filename": "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/secure_app/app.py",
@@ -128,16 +128,16 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 164,
+      "line_number": 174,
       "line_range": [
-        162,
-        163,
-        164,
-        165,
-        166,
-        167,
-        168,
-        169
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-sm border-success mb-4">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Clinical Documentation & Medical Archives (Secured)</h5>
+                <span class="badge bg-light text-dark">Verified Repository</span>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">
+                    Official clinical protocols, laboratory reference standards, and hospital administrative records.
+                    Staff members may download official copies for reference.
+                </p>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Category</th>
+                                <th>Document Title</th>
+                                <th>Format</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for doc in documents %}
+                            <tr>
+                                <td><span class="badge bg-success">{{ doc.category }}</span></td>
+                                <td class="fw-bold">{{ doc.title }}</td>
+                                <td><code>.TXT</code></td>
+                                <td class="text-end">
+                                    <a href="/download?file={{ doc.name }}" class="btn btn-sm btn-outline-success">
+                                        Download File
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -144,8 +144,18 @@ def is_valid_host(target: str) -> bool:
         hostname_regex = r"^[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)*$"
         return bool(re.match(hostname_regex, target)) and len(target) <= 253
 
+@app.route("/records")
+def records():
+    docs = [
+        {"name": "clinic_policy_2026.txt", "title": "CareFirst Operational Policy 2026", "category": "Administrative"},
+        {"name": "lab_reference_ranges.txt", "title": "Clinical Lab Diagnostic Standards", "category": "Clinical"},
+        {"name": "compliance_audit_hipaa.txt", "title": "HIPAA Record Compliance Memorandum", "category": "Compliance"}
+    ]
+    return render_template("records.html", documents=docs)
+
+@app.route("/telemetry", methods=["GET", "POST"])
 @app.route("/tools", methods=["GET", "POST"])
-def tools():
+def telemetry():
     output = None
     target_host = ""
     error = None
@@ -173,7 +183,7 @@ def tools():
             except Exception as e:
                 error = f"Safe execution error: {str(e)}"
                 
-    return render_template("tools.html", output=output, host=target_host, error=error)
+    return render_template("telemetry.html", output=output, host=target_host, error=error)
 
 @app.route("/download")
 def download_file():

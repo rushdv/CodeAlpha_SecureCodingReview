@@ -65,7 +65,10 @@ def search():
     results = []
     if query:
         # CWE-89: SQL Injection via search query
-        results = database.search_patients(query)
+        try:
+            results = database.search_patients(query)
+        except Exception:
+            results = []
     
     # CWE-79: Reflected XSS vulnerability via raw HTML output
     return render_template("search.html", query=query, results=results)
@@ -85,14 +88,23 @@ def profile():
     user = database.get_user_by_username(session["username"])
     return render_template("profile.html", user=user, message=message)
 
+@app.route("/records")
+def records():
+    docs = [
+        {"name": "clinic_policy_2026.txt", "title": "CareFirst Operational Policy 2026", "category": "Administrative"},
+        {"name": "lab_reference_ranges.txt", "title": "Clinical Lab Diagnostic Standards", "category": "Clinical"},
+        {"name": "compliance_audit_hipaa.txt", "title": "HIPAA Record Compliance Memorandum", "category": "Compliance"}
+    ]
+    return render_template("records.html", documents=docs)
+
+@app.route("/telemetry", methods=["GET", "POST"])
 @app.route("/tools", methods=["GET", "POST"])
-def tools():
+def telemetry():
     output = None
     target_host = ""
     if request.method == "POST":
         target_host = request.form.get("host", "")
         # CWE-78: OS Command Injection via shell concatenation
-        # Example payload: 127.0.0.1; cat /etc/passwd or 127.0.0.1 && id
         try:
             command = f"ping -c 1 {target_host}"
             pipe = os.popen(command)
@@ -100,7 +112,7 @@ def tools():
         except Exception as e:
             output = f"Execution error: {str(e)}"
             
-    return render_template("tools.html", output=output, host=target_host)
+    return render_template("telemetry.html", output=output, host=target_host)
 
 @app.route("/download")
 def download_file():
