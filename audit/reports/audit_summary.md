@@ -1,6 +1,6 @@
 # CodeAlpha Secure Coding Review - SAST Comparative Summary Report
 
-**Audit Date:** 2026-11-29 03:06:52  
+**Audit Date:** 2026-11-29 03:12:16  
 **Audited Target:** CareFirst Clinic Management System (Python / Flask)  
 **Static Analysis Engine:** Bandit (Python AST Static Security Analyzer)  
 
@@ -27,17 +27,17 @@ The automated SAST scan detected **13 total issues** in the baseline application
 - **Description:** Consider possible security implications associated with the subprocess module.
 
 ### 2. [HIGH] start_process_with_a_shell (CWE-78)
-- **File:** `vulnerable_app/app.py` (Line 94)
+- **File:** `vulnerable_app/app.py` (Line 98)
 - **Confidence:** HIGH
 - **Description:** Starting a process with a shell, possible injection detected, security issue.
 
 ### 3. [HIGH] flask_debug_true (CWE-94)
-- **File:** `vulnerable_app/app.py` (Line 121)
+- **File:** `vulnerable_app/app.py` (Line 125)
 - **Confidence:** MEDIUM
 - **Description:** A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.
 
 ### 4. [MEDIUM] hardcoded_bind_all_interfaces (CWE-605)
-- **File:** `vulnerable_app/app.py` (Line 121)
+- **File:** `vulnerable_app/app.py` (Line 125)
 - **Confidence:** MEDIUM
 - **Description:** Possible binding to all interfaces.
 
@@ -47,42 +47,42 @@ The automated SAST scan detected **13 total issues** in the baseline application
 - **Description:** Possible hardcoded password: 'hardcoded_super_secret_jwt_and_session_token_key_12345'
 
 ### 6. [HIGH] hashlib (CWE-327)
-- **File:** `vulnerable_app/database.py` (Line 20)
+- **File:** `vulnerable_app/database.py` (Line 24)
 - **Confidence:** HIGH
 - **Description:** Use of weak MD5 hash for security. Consider usedforsecurity=False
 
 ### 7. [MEDIUM] hardcoded_sql_expressions (CWE-89)
-- **File:** `vulnerable_app/database.py` (Line 55)
+- **File:** `vulnerable_app/database.py` (Line 59)
 - **Confidence:** MEDIUM
 - **Description:** Possible SQL injection vector through string-based query construction.
 
 ### 8. [MEDIUM] hardcoded_sql_expressions (CWE-89)
-- **File:** `vulnerable_app/database.py` (Line 56)
+- **File:** `vulnerable_app/database.py` (Line 60)
 - **Confidence:** MEDIUM
 - **Description:** Possible SQL injection vector through string-based query construction.
 
 ### 9. [MEDIUM] hardcoded_sql_expressions (CWE-89)
-- **File:** `vulnerable_app/database.py` (Line 57)
+- **File:** `vulnerable_app/database.py` (Line 61)
 - **Confidence:** MEDIUM
 - **Description:** Possible SQL injection vector through string-based query construction.
 
 ### 10. [MEDIUM] hardcoded_sql_expressions (CWE-89)
-- **File:** `vulnerable_app/database.py` (Line 72)
+- **File:** `vulnerable_app/database.py` (Line 76)
 - **Confidence:** LOW
 - **Description:** Possible SQL injection vector through string-based query construction.
 
 ### 11. [MEDIUM] hardcoded_sql_expressions (CWE-89)
-- **File:** `vulnerable_app/database.py` (Line 84)
+- **File:** `vulnerable_app/database.py` (Line 88)
 - **Confidence:** LOW
 - **Description:** Possible SQL injection vector through string-based query construction.
 
 ### 12. [MEDIUM] hardcoded_sql_expressions (CWE-89)
-- **File:** `vulnerable_app/database.py` (Line 94)
+- **File:** `vulnerable_app/database.py` (Line 98)
 - **Confidence:** LOW
 - **Description:** Possible SQL injection vector through string-based query construction.
 
 ### 13. [MEDIUM] hardcoded_sql_expressions (CWE-89)
-- **File:** `vulnerable_app/database.py` (Line 102)
+- **File:** `vulnerable_app/database.py` (Line 106)
 - **Confidence:** LOW
 - **Description:** Possible SQL injection vector through string-based query construction.
 

@@ -1,7 +1,20 @@
 {
   "errors": [],
-  "generated_at": "2026-11-28T21:06:52Z",
+  "generated_at": "2026-11-28T21:12:16Z",
   "metrics": {
+    "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/secure_app/__init__.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 1,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
     "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/secure_app/app.py": {
       "CONFIDENCE.HIGH": 3,
       "CONFIDENCE.LOW": 0,
@@ -11,7 +24,7 @@
       "SEVERITY.LOW": 3,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 158,
+      "loc": 162,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -37,7 +50,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 131,
+      "loc": 134,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -50,7 +63,7 @@
       "SEVERITY.LOW": 3,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 307,
+      "loc": 315,
       "nosec": 0,
       "skipped_tests": 0
     }
@@ -77,7 +90,7 @@
       "test_name": "blacklist"
     },
     {
-      "code": "157                 # Remediation: CWE-78 Execute command safely without shell=True as discrete arguments\n158                 result = subprocess.run(\n159                     [\"ping\", \"-c\", \"1\", target_host],\n160                     shell=False,\n161                     check=False,\n162                     capture_output=True,\n163                     text=True,\n164                     timeout=5\n165                 )\n166                 output = result.stdout or result.stderr\n",
+      "code": "161                 # Remediation: CWE-78 Execute command safely without shell=True as discrete arguments\n162                 result = subprocess.run(\n163                     [\"ping\", \"-c\", \"1\", target_host],\n164                     shell=False,\n165                     check=False,\n166                     capture_output=True,\n167                     text=True,\n168                     timeout=5\n169                 )\n170                 output = result.stdout or result.stderr\n",
       "col_offset": 25,
       "end_col_offset": 17,
       "filename": "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/secure_app/app.py",
@@ -88,23 +101,23 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Starting a process with a partial executable path",
-      "line_number": 158,
+      "line_number": 162,
       "line_range": [
-        158,
-        159,
-        160,
-        161,
         162,
         163,
         164,
-        165
+        165,
+        166,
+        167,
+        168,
+        169
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
       "test_id": "B607",
       "test_name": "start_process_with_partial_path"
     },
     {
-      "code": "159                     [\"ping\", \"-c\", \"1\", target_host],\n160                     shell=False,\n161                     check=False,\n162                     capture_output=True,\n163                     text=True,\n164                     timeout=5\n165                 )\n166                 output = result.stdout or result.stderr\n167             except subprocess.TimeoutExpired:\n168                 error = \"Execution timed out (5s limit).\"\n",
+      "code": "163                     [\"ping\", \"-c\", \"1\", target_host],\n164                     shell=False,\n165                     check=False,\n166                     capture_output=True,\n167                     text=True,\n168                     timeout=5\n169                 )\n170                 output = result.stdout or result.stderr\n171             except subprocess.TimeoutExpired:\n172                 error = \"Execution timed out (5s limit).\"\n",
       "col_offset": 25,
       "end_col_offset": 17,
       "filename": "/run/media/aevum7/Lab/Cyber/CodeAlpha/Cybersecurity/Project/Task 03/CodeAlpha_SecureCodingReview/secure_app/app.py",
@@ -115,16 +128,16 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 160,
+      "line_number": 164,
       "line_range": [
-        158,
-        159,
-        160,
-        161,
         162,
         163,
         164,
-        165
+        165,
+        166,
+        167,
+        168,
+        169
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",
