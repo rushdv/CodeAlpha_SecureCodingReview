@@ -19,10 +19,14 @@ import secrets
 import subprocess
 from flask import Flask, request, render_template, redirect, url_for, session, send_file, abort
 from werkzeug.utils import secure_filename
-import config
-import database
+try:
+    from . import config, database
+except (ImportError, ValueError):
+    import config
+    import database
 
-app = Flask(__name__)
+template_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates")
+app = Flask(__name__, template_folder=template_dir)
 app.config.from_object(config)
 
 # Ensure database is initialized

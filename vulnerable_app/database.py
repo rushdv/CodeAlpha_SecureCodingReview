@@ -5,7 +5,11 @@ WARNING: Contains intentional SQL Injection flaws and Weak Cryptographic Hashing
 
 import sqlite3
 import hashlib
-from config import DATABASE_PATH
+
+try:
+    from .config import DATABASE_PATH
+except (ImportError, ValueError):
+    from config import DATABASE_PATH
 
 def get_db():
     conn = sqlite3.connect(DATABASE_PATH)

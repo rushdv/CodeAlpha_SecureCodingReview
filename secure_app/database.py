@@ -7,7 +7,11 @@ Remediated against:
 
 import sqlite3
 import bcrypt
-from config import DATABASE_PATH
+
+try:
+    from .config import DATABASE_PATH
+except (ImportError, ValueError):
+    from config import DATABASE_PATH
 
 def get_db():
     conn = sqlite3.connect(DATABASE_PATH)
