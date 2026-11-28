@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm border-success">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Secure Portal Authentication</h5>
+            </div>
+            <div class="card-body">
+                {% if error %}
+                    <!-- Automatic escaping: XSS injection is safely rendered as plain text -->
+                    <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+                <form method="POST" action="/login">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text" name="username" class="form-control" placeholder="Enter username" required autocomplete="username">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-control" placeholder="Enter password" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Sign In</button>
+                </form>
+                <div class="mt-3 text-muted small">
+                    <p class="mb-1"><strong>Default credentials (Bcrypt Hashed):</strong></p>
+                    <ul>
+                        <li>Admin: <code>admin</code> / <code>Admin@12345</code></li>
+                        <li>Doctor: <code>dr_smith</code> / <code>DoctorPass99</code></li>
+                        <li>Patient: <code>alice</code> / <code>AliceKey2026</code></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
